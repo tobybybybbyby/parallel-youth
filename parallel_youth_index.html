@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PARALLEL YOUTH — Streetwear</title>
+  <style>
+    :root { --ink:#171717; --paper:rgba(255,255,255,.91); --muted:#666; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      margin:0; color:var(--ink);
+      font-family:Arial, Helvetica, sans-serif;
+      background:#e7e7e7 url("camouflage-bg.jpeg") center center / cover fixed;
+    }
+    button, a { font:inherit; }
+    button { cursor:pointer; }
+    .topbar {
+      position:sticky; top:0; z-index:5; display:flex; align-items:center;
+      justify-content:space-between; gap:14px; padding:17px 5%;
+      background:rgba(255,255,255,.94); border-bottom:1px solid #d2d2d2;
+      backdrop-filter:blur(12px);
+    }
+    .brand { color:#111; text-decoration:none; font-weight:900; letter-spacing:.17em; font-size:19px; white-space:nowrap; }
+    nav { display:flex; gap:18px; flex-wrap:wrap; justify-content:center; }
+    nav a { color:#222; text-decoration:none; font-size:12px; font-weight:700; letter-spacing:.1em; }
+    nav a:hover { text-decoration:underline; }
+    .cart-button { border:1px solid #222; background:#171717; color:white; padding:10px 14px; border-radius:3px; font-weight:700; }
+    .hero {
+      min-height:67vh; display:grid; place-items:center; text-align:center; padding:70px 20px;
+    }
+    .hero-panel { background:rgba(255,255,255,.84); padding:45px 34px; max-width:760px; width:min(100%,760px); }
+    .eyebrow { letter-spacing:.3em; font-size:11px; font-weight:700; }
+    h1 { margin:14px 0; font-size:clamp(38px,8vw,82px); line-height:.94; letter-spacing:.06em; }
+    .hero p { color:#444; letter-spacing:.08em; font-size:13px; }
+    .shop { width:min(1120px,92%); margin:0 auto 80px; }
+    .section-heading { text-align:center; background:var(--paper); padding:25px 15px; margin:0 0 18px; }
+    .section-heading h2 { margin:0 0 8px; letter-spacing:.18em; font-size:24px; }
+    .section-heading p { margin:0; color:var(--muted); font-size:13px; }
+    .categories { display:flex; flex-wrap:wrap; justify-content:center; gap:9px; margin:18px 0 24px; }
+    .category {
+      background:rgba(255,255,255,.92); border:1px solid #999; padding:10px 15px;
+      font-size:11px; font-weight:800; letter-spacing:.12em;
+    }
+    .category.active, .category:hover { background:#171717; color:white; border-color:#171717; }
+    .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:17px; }
+    .product { background:var(--paper); border:1px solid rgba(0,0,0,.14); padding:12px; }
+    .product-image {
+      height:260px; display:grid; place-items:center; text-align:center;
+      background:linear-gradient(145deg,#f7f7f7,#d5d5d5); color:#777;
+      font-size:12px; letter-spacing:.12em; font-weight:700; overflow:hidden;
+    }
+    .product-image img { width:100%; height:100%; object-fit:cover; }
+    .product-info { display:flex; justify-content:space-between; gap:8px; align-items:start; padding:13px 2px 9px; }
+    .product h3 { margin:0 0 5px; font-size:14px; letter-spacing:.06em; }
+    .product small { color:#666; }
+    .price { font-weight:800; white-space:nowrap; }
+    .add {
+      width:100%; padding:12px; background:#171717; color:white; border:0;
+      font-size:11px; font-weight:800; letter-spacing:.15em;
+    }
+    .add:hover { background:#444; }
+    .about { width:min(900px,92%); margin:0 auto 70px; text-align:center; background:var(--paper); padding:35px 25px; }
+    .about h2 { letter-spacing:.18em; }
+    .about p { color:#555; line-height:1.7; }
+    footer { background:rgba(255,255,255,.94); padding:25px; text-align:center; font-size:11px; letter-spacing:.13em; }
+    .overlay { display:none; position:fixed; inset:0; z-index:10; background:rgba(0,0,0,.45); }
+    .overlay.open { display:block; }
+    .cart {
+      position:absolute; right:0; top:0; height:100%; width:min(430px,100%);
+      background:#fff; padding:22px; overflow:auto; box-shadow:-8px 0 30px #0002;
+    }
+    .cart-head { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #ddd; padding-bottom:15px; }
+    .cart-head h2 { margin:0; letter-spacing:.12em; }
+    .close { background:none; border:0; font-size:27px; }
+    .cart-item { display:grid; grid-template-columns:1fr auto; gap:10px; padding:15px 0; border-bottom:1px solid #eee; }
+    .cart-item strong { display:block; font-size:13px; margin-bottom:5px; }
+    .cart-item small { color:#666; }
+    .qty { display:flex; gap:8px; align-items:center; margin-top:9px; }
+    .qty button { border:1px solid #aaa; background:white; width:25px; height:25px; }
+    .remove { border:0; background:none; color:#777; text-decoration:underline; font-size:11px; margin-top:7px; padding:0; }
+    .cart-total { display:flex; justify-content:space-between; font-weight:900; padding:20px 0; }
+    .checkout-note { background:#eee; padding:12px; font-size:12px; color:#555; line-height:1.5; }
+    @media(max-width:760px) {
+      .topbar { padding:14px 4%; flex-wrap:wrap; }
+      nav { order:3; width:100%; gap:13px; }
+      nav a { font-size:10px; }
+      .grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+      .product { padding:8px; }
+      .product-image { height:190px; }
+      .product h3 { font-size:12px; }
+    }
+    @media(max-width:420px) {
+      .grid { grid-template-columns:1fr 1fr; }
+      .product-image { height:155px; }
+      .hero-panel { padding:35px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#">PARALLEL YOUTH</a>
+    <nav aria-label="Main navigation">
+      <a href="#shop">SHOP ALL</a><a href="#shop" data-nav="Hoodies">HOODIES</a>
+      <a href="#shop" data-nav="Joggers">JOGGERS</a><a href="#shop" data-nav="Tracksuits">TRACKSUITS</a>
+      <a href="#shop" data-nav="Shirts">SHIRTS</a>
+    </nav>
+    <button class="cart-button" id="openCart">BAG (<span id="cartCount">0</span>)</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-panel">
+        <div class="eyebrow">INDEPENDENT STREETWEAR</div>
+        <h1>PARALLEL<br>YOUTH</h1>
+        <p>BUILT DIFFERENT. MADE TO MOVE.</p>
+        <a href="#shop"><button class="cart-button">EXPLORE THE COLLECTION</button></a>
+      </div>
+    </section>
+
+    <section class="shop" id="shop">
+      <div class="section-heading">
+        <h2>THE COLLECTION</h2>
+        <p>Discover the latest PARALLEL YOUTH pieces.</p>
+      </div>
+      <div class="categories" id="categories">
+        <button class="category active" data-category="All">ALL</button>
+        <button class="category" data-category="Hoodies">HOODIES</button>
+        <button class="category" data-category="Joggers">JOGGERS</button>
+        <button class="category" data-category="Tracksuits">TRACKSUITS</button>
+        <button class="category" data-category="Shirts">SHIRTS</button>
+        <button class="category" data-category="Other">OTHER</button>
+      </div>
+      <div class="grid" id="products"></div>
+    </section>
+
+    <section class="about">
+      <h2>OUR WORLD</h2>
+      <p>PARALLEL YOUTH — a streetwear project built around individuality, detail and everyday style.</p>
+    </section>
+  </main>
+
+  <footer>PARALLEL YOUTH © 2026 · ALL RIGHTS RESERVED</footer>
+
+  <div class="overlay" id="cartOverlay" aria-hidden="true">
+    <aside class="cart" role="dialog" aria-modal="true" aria-label="Shopping bag">
+      <div class="cart-head"><h2>YOUR BAG</h2><button class="close" id="closeCart" aria-label="Close bag">×</button></div>
+      <div id="cartItems"></div>
+      <div class="cart-total"><span>SUBTOTAL</span><span id="cartTotal">£0.00</span></div>
+      <div class="checkout-note">Your bag is a working demo. Online payments and checkout are not connected yet.</div>
+    </aside>
+  </div>
+
+  <script>
+    // EDIT THIS LIST to add your own products, prices and photo filenames.
+    // Put product photos in this same GitHub repository and use their filenames below.
+    const products = [
+      { id: 1, name: "PARALLEL SIGNATURE HOODIE", category: "Hoodies", price: 38, image: "" },
+      { id: 2, name: "92 GRAPHIC HOODIE", category: "Hoodies", price: 42, image: "" },
+      { id: 3, name: "PARALLEL JOGGERS", category: "Joggers", price: 30, image: "" },
+      { id: 4, name: "92 JOGGERS", category: "Joggers", price: 32, image: "" },
+      { id: 5, name: "PARALLEL TRACKSUIT", category: "Tracksuits", price: 65, image: "" },
+      { id: 6, name: "92 TRACKSUIT", category: "Tracksuits", price: 70, image: "" },
+      { id: 7, name: "STAR GRAPHIC TEE", category: "Shirts", price: 22, image: "" },
+      { id: 8, name: "PARALLEL LOGO TEE", category: "Shirts", price: 24, image: "" },
+      { id: 9, name: "NEW SEASON PIECE", category: "Other", price: 25, image: "" }
+    ];
+
+    let activeCategory = "All";
+    let cart = [];
+    const productsEl = document.getElementById("products");
+    const money = n => "£" + n.toFixed(2);
+
+    function renderProducts() {
+      const shown = activeCategory === "All" ? products : products.filter(p => p.category === activeCategory);
+      productsEl.innerHTML = shown.map(p => `
+        <article class="product">
+          <div class="product-image">
+            ${p.image ? `<img src="${p.image}" alt="${p.name}">` : `<span>ADD YOUR PRODUCT PHOTO<br><br>${p.category.toUpperCase()}</span>`}
+          </div>
+          <div class="product-info">
+            <div><h3>${p.name}</h3><small>${p.category}</small></div>
+            <span class="price">${money(p.price)}</span>
+          </div>
+          <button class="add" onclick="addToCart(${p.id})">ADD TO BAG</button>
+        </article>`).join("");
+    }
+
+    function addToCart(id) {
+      const item = cart.find(i => i.id === id);
+      if (item) item.qty++;
+      else cart.push({ id, qty: 1 });
+      renderCart();
+      document.getElementById("cartOverlay").classList.add("open");
+    }
+    function changeQty(id, amount) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += amount;
+      if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+      renderCart();
+    }
+    function removeItem(id) {
+      cart = cart.filter(i => i.id !== id);
+      renderCart();
+    }
+    function renderCart() {
+      const count = cart.reduce((sum, i) => sum + i.qty, 0);
+      const total = cart.reduce((sum, i) => sum + products.find(p => p.id === i.id).price * i.qty, 0);
+      document.getElementById("cartCount").textContent = count;
+      document.getElementById("cartTotal").textContent = money(total);
+      document.getElementById("cartItems").innerHTML = cart.length ? cart.map(i => {
+        const p = products.find(x => x.id === i.id);
+        return `<div class="cart-item">
+          <div><strong>${p.name}</strong><small>${money(p.price)} each</small>
+            <div class="qty"><button onclick="changeQty(${p.id},-1)">−</button><span>${i.qty}</span><button onclick="changeQty(${p.id},1)">+</button></div>
+            <button class="remove" onclick="removeItem(${p.id})">Remove</button>
+          </div><strong>${money(p.price * i.qty)}</strong>
+        </div>`;
+      }).join("") : "<p>Your bag is empty.</p>";
+    }
+
+    document.querySelectorAll(".category").forEach(btn => btn.addEventListener("click", () => {
+      activeCategory = btn.dataset.category;
+      document.querySelectorAll(".category").forEach(b => b.classList.toggle("active", b === btn));
+      renderProducts();
+    }));
+    document.querySelectorAll("[data-nav]").forEach(link => link.addEventListener("click", () => {
+      activeCategory = link.dataset.nav;
+      document.querySelectorAll(".category").forEach(b => b.classList.toggle("active", b.dataset.category === activeCategory));
+      renderProducts();
+    }));
+    const overlay = document.getElementById("cartOverlay");
+    document.getElementById("openCart").addEventListener("click", () => overlay.classList.add("open"));
+    document.getElementById("closeCart").addEventListener("click", () => overlay.classList.remove("open"));
+    overlay.addEventListener("click", e => { if (e.target === overlay) overlay.classList.remove("open"); });
+    renderProducts(); renderCart();
+  </script>
+</body>
+</html>
